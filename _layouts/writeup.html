@@ -15,18 +15,15 @@
   <meta name="referrer" content="no-referrer" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="scanlines"></div>
-
 <nav id="navbar">
   <div class="nav-inner">
     <a href="{{ '/' | relative_url }}" class="nav-logo">
-      <span class="prompt">~/george/thm</span><span class="cursor-blink">_</span>
+      <span class="prompt">~/george/thm</span>
     </a>
     <div class="nav-right">
       <a href="{{ '/' | relative_url }}" class="nav-link"><span class="cmd-prefix">./</span>index</a>
@@ -43,7 +40,7 @@
     <!-- Breadcrumb -->
     <div class="breadcrumb">
       <a href="{{ '/' | relative_url }}">writeups</a>
-      <span class="breadcrumb-sep">→</span>
+      <span class="breadcrumb-sep">/</span>
       <span>{{ page.title | default: page.dir | remove: '/' | replace: '-', ' ' }}</span>
     </div>
 
@@ -75,7 +72,7 @@
       <aside class="toc-sidebar" id="tocSidebar">
         <div class="toc-header">
           <span class="toc-label">$ cat --toc</span>
-          <button class="toc-toggle" id="tocToggle" aria-label="Toggle table of contents">✕</button>
+          <button class="toc-toggle" id="tocToggle" aria-label="Hide contents">hide</button>
         </div>
         <nav class="toc-nav" id="tocNav">
           <p class="toc-empty">No headings found.</p>
@@ -90,7 +87,7 @@
 
         <!-- Back button -->
         <div class="writeup-footer-nav">
-          <a href="{{ '/' | relative_url }}" class="btn-ghost">← Back to Index</a>
+          <a href="{{ '/' | relative_url }}" class="btn-ghost">All writeups</a>
         </div>
       </div>
 
@@ -101,7 +98,7 @@
 
 <!-- Floating ToC toggle (shown when sidebar is hidden) -->
 <button class="toc-fab" id="tocFab" aria-label="Open table of contents" style="display:none;">
-  ☰ <span>ToC</span>
+  <span>contents</span>
 </button>
 
 <script>
@@ -253,7 +250,7 @@
     /* ── Reveal button ── */
     const btn = document.createElement('button');
     btn.className = 'qa-reveal-btn';
-    btn.innerHTML = '<span class="qa-chevron">▼</span><span>reveal answer</span>';
+    btn.innerHTML = '<span>reveal answer</span>';
     block.appendChild(btn);
 
     /* ── Answer ── */
