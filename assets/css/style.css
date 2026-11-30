@@ -1,8 +1,8 @@
 /* Writeup sites, styled to match georgenadejde.github.io: warm-black terminal, three text roles,
    one accent (coral), the amber prompt as the signature. Long-form reading comes first. */
 :root {
-  --night: #0d0b10; --surface: #16131b; --raised: #201b26;
-  --line: rgba(246,231,215,0.08); --line-2: rgba(246,231,215,0.16);
+  --night: #1f1b24; --surface: #29242f; --raised: #342e3b; --bar: #2e2834; --code: #18151c; --hover: #3d3644;
+  --line: rgba(246,231,215,0.10); --line-2: rgba(246,231,215,0.18);
   --t1: #f6e7d7; --t2: #cdbfb3; --t3: #9b8d85;
   --accent: #ff7a59; --prompt: #ffb86b; --ok: #9fe0a8;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -72,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .breadcrumb a { color: var(--t2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-2); }
 .breadcrumb a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .writeup-header { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; margin-bottom: 40px; }
-.terminal-bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; background: #1a1620; border-bottom: 1px solid var(--line); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--raised); border: 1px solid var(--line-2); }
 .terminal-title { margin-left: auto; font: 400 12px var(--mono); color: var(--t3); }
 .writeup-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 20px 24px; }
@@ -97,7 +97,7 @@ a { color: inherit; text-decoration: none; }
 .toc-link.active { color: var(--t1); border-left-color: var(--accent); }
 .toc-empty { font-size: 13px; color: var(--t3); padding-left: 12px; }
 .toc-fab { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; font: 500 13px var(--mono); color: var(--t1); background: var(--raised); border: 1px solid var(--line-2); border-radius: 8px; cursor: pointer; }
-.toc-fab:hover { background: #2a2431; }
+.toc-fab:hover { background: var(--hover); }
 
 .writeup-content { max-width: 72ch; }
 .writeup-content h1 { font: 600 clamp(40px, 5vw, 64px)/0.95 var(--disp); color: var(--t1); text-transform: uppercase; margin: 0 0 32px; }
@@ -121,7 +121,7 @@ a { color: inherit; text-decoration: none; }
 .writeup-content th { text-align: left; font: 500 13px var(--mono); color: var(--t1); padding: 8px 12px; border-bottom: 1px solid var(--line-2); }
 .writeup-content td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .writeup-content code { font: 400 0.88em var(--mono); color: var(--t1); background: var(--raised); padding: 2px 6px; border-radius: 4px; }
-.writeup-content pre { margin: 16px 0; padding: 16px 20px; background: #0a090c; border: 1px solid var(--line-2); border-radius: 8px; overflow-x: auto; font: 400 14px/1.65 var(--mono); }
+.writeup-content pre { margin: 16px 0; padding: 16px 20px; background: var(--code); border: 1px solid var(--line-2); border-radius: 8px; overflow-x: auto; font: 400 14px/1.65 var(--mono); }
 .writeup-content pre code { background: none; padding: 0; font-size: inherit; color: var(--t2); }
 .writeup-content div.highlighter-rouge, .writeup-content figure.highlight { margin: 0; }
 /* rouge: muted tokens, one accent for keywords, the prompt amber for strings */
@@ -168,3 +168,27 @@ a { color: inherit; text-decoration: none; }
   .writeup-content pre { font-size: 13px; padding: 12px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* theme switch in the nav */
+.theme-toggle { background: none; border: 1px solid var(--line-2); cursor: pointer; margin-left: 8px; }
+
+/* light mode: writeups on warm paper; header, footer and code blocks stay terminal-dark */
+[data-theme="light"] {
+  --night: #f4ede4; --surface: #fbf7f1; --raised: #ebe2d6; --bar: #efe6da; --hover: #e2d8cb;
+  --line: rgba(40,30,24,0.10); --line-2: rgba(40,30,24,0.18);
+  --t1: #221c19; --t2: #4a3f39; --t3: #6f625a; --accent: #c4502f; --prompt: #a45a17;
+  --code: #221c22; color-scheme: light;
+}
+[data-theme="light"] #navbar, [data-theme="light"] .site-footer {
+  background: #1f1b24; border-color: transparent;
+  --t1: #f6e7d7; --t3: #9b8d85; --prompt: #ffb86b; --raised: #342e3b; --line-2: rgba(246,231,215,0.18); --accent: #ff7a59;
+}
+[data-theme="light"] .tag-btn.active { color: var(--surface); }
+[data-theme="light"] .platform-badge, [data-theme="light"] .qa-a-badge { color: #fff; }
+[data-theme="light"] .writeup-content pre code { color: #e8dccf; }
+[data-theme="light"] .highlight .c, [data-theme="light"] .highlight .c1, [data-theme="light"] .highlight .cm, [data-theme="light"] .highlight .cs { color: #9b8d85; }
+[data-theme="light"] .highlight .k, [data-theme="light"] .highlight .kd, [data-theme="light"] .highlight .kn, [data-theme="light"] .highlight .kr, [data-theme="light"] .highlight .nb { color: #ff8a6b; }
+[data-theme="light"] .highlight .s, [data-theme="light"] .highlight .s1, [data-theme="light"] .highlight .s2, [data-theme="light"] .highlight .sh, [data-theme="light"] .highlight .sb { color: #ffb86b; }
+[data-theme="light"] .highlight .nv, [data-theme="light"] .highlight .vg, [data-theme="light"] .highlight .vi, [data-theme="light"] .highlight .nf { color: #f6e7d7; }
+[data-theme="light"] .highlight .o, [data-theme="light"] .highlight .p { color: #cdbfb3; }
+[data-theme="light"] .highlight .m, [data-theme="light"] .highlight .mi, [data-theme="light"] .highlight .mf { color: #9fe0a8; }
