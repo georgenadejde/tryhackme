@@ -17,6 +17,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+  <script>
+    // theme: dusk by default, warm paper when chosen; set before paint so the page never flashes
+    (function () {
+      var d = document.documentElement;
+      try { if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light'; } catch (e) {}
+      function label() { document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+        var light = d.dataset.theme === 'light';
+        b.textContent = light ? 'dark mode' : 'light mode'; b.setAttribute('aria-pressed', light); }); }
+      document.addEventListener('DOMContentLoaded', label);
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-theme-toggle]')) return;
+        if (d.dataset.theme === 'light') delete d.dataset.theme; else d.dataset.theme = 'light';
+        try { localStorage.setItem('theme', d.dataset.theme || 'dark'); } catch (e) {}
+        label(); });
+    })();
+  </script>
 </head>
 <body>
 
@@ -30,6 +46,7 @@
       <a href="https://georgenadejde.github.io" target="_blank" rel="noopener noreferrer" class="nav-link">
         <span class="cmd-prefix">~/</span>portfolio
       </a>
+      <button type="button" class="nav-link theme-toggle" data-theme-toggle aria-pressed="false">light mode</button>
     </div>
   </div>
 </nav>
