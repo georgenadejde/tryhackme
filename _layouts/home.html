@@ -13,18 +13,15 @@
   <meta name="referrer" content="no-referrer" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="scanlines"></div>
-
 <nav id="navbar">
   <div class="nav-inner">
     <a href="{{ '/' | relative_url }}" class="nav-logo">
-      <span class="prompt">~/george/thm</span><span class="cursor-blink">_</span>
+      <span class="prompt">~/george/thm</span>
     </a>
     <div class="nav-right">
       <a href="https://georgenadejde.github.io" target="_blank" rel="noopener noreferrer" class="nav-link">
@@ -50,18 +47,18 @@
     <div class="stats-bar">
       <div class="stat">
         <span class="stat-num" id="totalCount">0</span>
-        <span class="stat-label">Total Rooms</span>
+        <span class="stat-label">rooms</span>
       </div>
       <div class="stat">
         <span class="stat-num" id="shownCount">0</span>
-        <span class="stat-label">Showing</span>
+        <span class="stat-label">shown</span>
       </div>
     </div>
 
     <!-- Search -->
     <div class="search-bar">
       <span class="search-prefix">$ grep -r "</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="search rooms..." autocomplete="off" spellcheck="false" />
+      <input type="text" id="searchInput" class="search-input" placeholder="room, tool or topic" autocomplete="off" spellcheck="false" />
       <span class="search-suffix">" ./</span>
     </div>
 
@@ -88,7 +85,7 @@
     </div>
 
     <button class="tag-expand-btn" id="tagExpandBtn">
-      <span id="tagExpandLabel">show more ↓</span>
+      <span id="tagExpandLabel">show all tags</span>
     </button>
     </div>
 
@@ -103,7 +100,7 @@
            data-desc="{{ page.description | downcase | escape }}"
            data-tags="{{ page.tags | join: ',' | downcase | escape }}">
           <div class="writeup-item-left">
-            <span class="writeup-arrow">▸</span>
+            
             <div class="writeup-info">
               <span class="writeup-name">{{ page.title | default: page.dir | remove: '/' | replace: '-', ' ' }}</span>
               {% if page.description %}
@@ -229,7 +226,7 @@
 
   tagExpandBtn.addEventListener('click', () => {
     const isExpanded = tagList.classList.toggle('expanded');
-    tagExpandLabel.textContent = isExpanded ? 'show less ↑' : 'show more ↓';
+    tagExpandLabel.textContent = isExpanded ? 'show fewer tags' : 'show all tags';
   });
 </script>
 
